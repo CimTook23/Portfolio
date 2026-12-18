@@ -5349,6 +5349,27 @@ footer {
   height: auto;
 }
 
+/* A child that carries its own caption (Waypoint Kids' guide-to-screen
+   pairs). The rounding and clipping move from the child to the image,
+   so the caption sits under the picture instead of inside a clipped
+   box, and the images still share one height. */
+.cs-ratio-row > .cs-ratio-row__figure {
+  margin: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.cs-ratio-row__figure img {
+  border-radius: var(--radius-md);
+}
+
+/* a white printed page needs an edge of its own on the light theme, or
+   it reads as a hole in the layout rather than a page */
+.cs-ratio-row__page {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(var(--overlay-rgb), 0.14);
+}
+
 /* Marks a media slot whose artwork isn't in the repo yet, so a layout can
    be reviewed before the images land. It fills the box with the same
    #d9d9d9 that .cs-square and .cs-wide-media already sit on while their
@@ -6906,6 +6927,10 @@ footer {
   cursor: grab;
   /* above the slots, which are the board's floor */
   z-index: 2;
+  /* an item with a page of its own is an <a>; keep the link underline
+     out of the blurb */
+  color: inherit;
+  text-decoration: none;
 }
 
 /* the face and the blurb are painted by the item, not targets of their

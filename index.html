@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=145" />
+<link rel="stylesheet" href="css/style.css?v=149" />
 </head>
 <body>
 
@@ -130,6 +130,20 @@
 
       <div class="project-grid">
 
+        <a class="project-card reveal" href="case-studies/waypoint-kids/" data-category="product-design">
+          <div class="project-card__media is-flipping-in">
+            <img src="assets/images/waypoint-thumb.png" alt="iPad showing the Waypoint Kids welcome screen, Hi Mia!, with the buddies Pip, Bo, Kiki and Dot on a hill, as Pip the duck and Kiki the frog pop out of the frame" loading="lazy" decoding="async" />
+          </div>
+          <div class="project-card__body">
+            <div class="tag-row">
+              <span class="tag">Product Design</span>
+              <span class="tag">2026</span>
+            </div>
+            <h3>Waypoint Kids</h3>
+            <p>An iPad buddy that shows kids aged 1 to 8 what happens next in the hospital, and helps them cope while they wait.</p>
+          </div>
+        </a>
+
         <a class="project-card reveal" href="case-studies/nintendo-eshop/" data-category="product-design">
           <div class="project-card__media is-flipping-in">
             <img src="assets/images/eshop-thumb.png" alt="Nintendo Switch showing a redesigned eShop Recent Releases page, with a review card, red quality badges, and the submission-review flow floating around it" loading="lazy" decoding="async" />
@@ -155,20 +169,6 @@
             </div>
             <h3>Socratica Toolbox</h3>
             <p>Designing and building an open guide that helps people around the world start and run their own Socratica node.</p>
-          </div>
-        </a>
-
-        <a class="project-card reveal" href="case-studies/aira/" data-category="product-design">
-          <div class="project-card__media is-flipping-in">
-            <img src="assets/images/aira-thumb.gif" alt="Aira app — screens showing appointment tracker, air quality index, and health tracker" loading="lazy" decoding="async" />
-          </div>
-          <div class="project-card__body">
-            <div class="tag-row">
-              <span class="tag">Product Design</span>
-              <span class="tag">2026</span>
-            </div>
-            <h3>Aira</h3>
-            <p>A health companion app built for a Sun Life design jam, helping teen asthma patients track appointments, medical history, and air-quality triggers.</p>
           </div>
         </a>
 
@@ -209,14 +209,7 @@
        the same tile — #0D0D0D fill, 21px corner radius, and the glass
        panel's -45deg light read as a rim that catches along the top-left
        edge. The slots are real elements rather than a painted background
-       so each one can hold something later; they are empty and purely
-       decorative for now, hence aria-hidden on the board. -->
-  <!-- Inventory, concealed for now — not deleted. A <template> is parsed
-       and kept in the file but never rendered, and document.querySelector
-       does not reach into its contents, so main.js's inventory block finds
-       no grid and stays inert. Its CSS and JS are untouched.
-       To bring it back, delete this <template> tag and its closing tag. -->
-  <template id="inventory-concealed">
+       so each one can hold something. -->
   <section id="inventory" class="inventory container container--wide">
     <div class="section-head reveal">
       <div>
@@ -264,6 +257,20 @@
           </div>
         </article>
 
+        <!-- has a page of its own, so it is a link rather than an
+             <article> + tabindex. draggable="false" keeps the browser's
+             native link drag out of the board's own; main.js swallows the
+             click that ends a drag so moving it doesn't open it. -->
+        <a class="inventory__item" href="case-studies/aira/" data-w="3" data-h="2" draggable="false">
+          <img class="inventory__item-media" src="assets/images/aira-thumb.gif"
+            alt="Aira app — screens showing appointment tracker, air quality index, and health tracker"
+            loading="lazy" decoding="async" />
+          <div class="inventory__blurb">
+            <h3>Aira</h3>
+            <p>A health companion app built for a Sun Life design jam, helping teen asthma patients track appointments, medical history, and air-quality triggers.</p>
+          </div>
+        </a>
+
         <div class="inventory__slot"></div>
         <div class="inventory__slot"></div>
         <div class="inventory__slot"></div>
@@ -346,7 +353,6 @@
     </div>
 
   </section>
-  </template>
 
 </main>
 
@@ -361,7 +367,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=78"></script>
+<script src="js/main.js?v=79"></script>
 <script src="js/scramble-text.js?v=59"></script>
 </body>
 </html>

@@ -1825,8 +1825,21 @@
       };
 
       items.forEach((item) => {
+        /* An item that is a link still gets a click at the end of a
+           drag, and following it would turn every move into a page
+           change. Set on drop, cleared on the next press — so a drag that
+           ends off the item, where no click arrives, can't eat the next
+           real one. */
+        let justDragged = false;
+        item.addEventListener("click", (event) => {
+          if (!justDragged) return;
+          justDragged = false;
+          event.preventDefault();
+        });
+
         item.addEventListener("pointerdown", (event) => {
           if (event.button > 0) return;
+          justDragged = false;
           const origin = placed.get(item);
           if (!origin) return;
 
@@ -1914,6 +1927,7 @@
               /* never captured, or already released */
             }
             hideGhost();
+            justDragged = moved;
 
             if (target) {
               /* The item is under the pointer; its new cell is wherever
