@@ -4598,13 +4598,23 @@ footer {
   --cs-hero-card-w: min(clamp(8rem, 18vw, 24rem), 30vh);
 }
 
+/* the Waypoint Kids iPad, 1400:994 (~1.41:1) with its corners pre-cut,
+   so radius stays 0. Landscape like the eShop Switch but much less
+   wide, so its height arm binds sooner (~42vh of height ~= 60vh of
+   width) and the width arm is kept a little under the Switch's so the
+   two-line title doesn't run across it. */
+.cs-hero__card--waypoint {
+  --cs-hero-card-w: min(clamp(10rem, 24vw, 32rem), 60vh);
+}
+
 /* Phones: the 12rem floor above made the Switch ~192px wide on a
    ~390px screen, so it covered the tag pills and hung 3-8px past the
    right edge. Here the meta band is a single stacked column whose text
    only fills its left half, so the card drops down into that empty
    right side (top: 59% lands it beside Role) at a plain 30vw. */
 @media (max-width: 560px) {
-  .cs-hero__card--eshop {
+  .cs-hero__card--eshop,
+  .cs-hero__card--waypoint {
     --cs-hero-card-w: 30vw;
     top: 59%;
   }
@@ -5363,6 +5373,22 @@ footer {
   border-radius: var(--radius-md);
 }
 
+/* bottom-aligned, for a row where one child has something stacked above
+   its image (Waypoint Kids' Low-fi / Hi-fi pills): the images share a
+   height and the captions under them match, so lining up the bottoms
+   lines up the images too */
+.cs-ratio-row--bottom {
+  align-items: flex-end;
+}
+
+/* the pills above the screen, lined up with its right edge, and a
+   tighter gap than .cs-validation-toggle's default, which is spaced for
+   a whole section rather than one image */
+.cs-ratio-row__figure .cs-validation-toggle {
+  justify-content: flex-end;
+  margin-bottom: clamp(0.75rem, calc(0.659rem + 0.388vw), 1.125rem);
+}
+
 /* a white printed page needs an edge of its own on the light theme, or
    it reads as a hole in the layout rather than a page */
 .cs-ratio-row__page {
@@ -5623,6 +5649,39 @@ footer {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+/* a video with sound (the Waypoint Kids music video): it autoplays
+   muted like every other clip, and this pill in its corner turns the
+   sound on. Dark glass so it reads over any frame. */
+.cs-video--sound {
+  position: relative;
+}
+
+.cs-sound-toggle {
+  position: absolute;
+  right: clamp(0.75rem, 1.5vw, 1.25rem);
+  bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: 0.625rem 1.125rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cs-sound-toggle:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.cs-sound-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 /* full-width pill CTAs — "Visit the website here.", "Visit the
@@ -6087,6 +6146,46 @@ footer {
 
 .cs-toggle-copy.is-active {
   display: block;
+}
+
+/* An image swapped by a [data-cs-toggle] group in place (Waypoint Kids'
+   Low-fi / Hi-fi screens). Written as :not(.is-active) so it outweighs
+   container rules like .cs-ratio-row img { display: block }. */
+.cs-toggle-media:not(.is-active) {
+  display: none;
+}
+
+/* Waypoint Kids, Leveraging AI tools: an image picked by pills, with the
+   prompt that made it beside it. One frame ratio for every tab (all
+   three Pip sheets are about 1.39:1) so switching tabs never moves the
+   page. The prompt
+   drops to the height of the pills, so it lines up with the image's top. */
+.cs-ai-frame {
+  aspect-ratio: 1478 / 1064;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #ececec;
+}
+
+.cs-ai-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-ai-prompts .cs-split__body {
+  padding-top: calc(var(--text-body) * 1.5 + 2 * clamp(0.75rem, calc(0.659rem + 0.388vw), 1.125rem) + clamp(1.5rem, calc(1.318rem + 0.777vw), 2.25rem));
+}
+
+.cs-ai-prompt .cs-para + .cs-para {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 56.25em) {
+  .cs-ai-prompts .cs-split__body {
+    padding-top: 0;
+  }
 }
 
 .cs-validation-list__row {

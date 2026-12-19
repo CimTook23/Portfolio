@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../../css/style.css?v=149" />
+<link rel="stylesheet" href="../../css/style.css?v=153" />
 </head>
 <body class="case-study">
 
@@ -89,15 +89,19 @@
   <section class="cs-hero">
     <div class="hero__grid" aria-hidden="true"></div>
 
-    <!-- TODO: the spinning hero card goes here once its art is in, same
-         markup as the other case studies (see aira/index.html):
-         <div class="cs-hero__card cs-hero__card--waypoint" data-inview-anim aria-hidden="true">
-           <div class="cs-hero__card-spin">
-             <img class="cs-hero__card-face" src="../../assets/images/waypoint-hero-card.png" alt="" ... />
-             <img class="cs-hero__card-face cs-hero__card-face--back" src="../../assets/images/waypoint-hero-card.png" alt="" ... />
-           </div>
-         </div>
-         plus a .cs-hero__card--waypoint width rule in style.css. -->
+    <!-- Decorative iPad of the home screen spinning in 3D behind the
+         hero — the same component as the other case studies' cards (see
+         aira/index.html for the full notes). Landscape WebP with the
+         iPad's rounded corners already cut into the alpha, so no corner
+         radius. -->
+    <div class="cs-hero__card cs-hero__card--waypoint" data-inview-anim aria-hidden="true">
+      <div class="cs-hero__card-spin">
+        <img class="cs-hero__card-face" src="../../assets/images/waypoint-hero-card.webp" alt=""
+             width="1400" height="994" decoding="async" fetchpriority="low" />
+        <img class="cs-hero__card-face cs-hero__card-face--back" src="../../assets/images/waypoint-hero-card.webp" alt=""
+             width="1400" height="994" decoding="async" fetchpriority="low" />
+      </div>
+    </div>
 
     <div class="cs-hero__top">
       <div class="cs-hero__title-col">
@@ -187,6 +191,16 @@
               aria-label="A run through Waypoint Kids activities with Pip: a check-up in the doctor's office with a stethoscope, picking brave words like I can do hard things and saying them into a microphone, and a Find the pairs card game"></video>
           </div>
         </div>
+
+        <!-- Music video: full width under the two clips. Same lazy loader
+             (data-src, plays muted once in view); the button turns sound
+             on and off ([data-sound-toggle], main.js). Unmuted autoplay is
+             blocked by every browser, so it has to start muted. -->
+        <div class="cs-video cs-video--sound reveal" style="margin-top: clamp(1rem, calc(0.818rem + 0.777vw), 1.75rem);">
+          <video data-src="../../assets/videos/waypoint-music-video.mp4" poster="../../assets/videos/waypoint-music-video-poster.jpg" muted loop preload="none" playsinline
+            aria-label="The Waypoint Kids music video: the buddies introduce themselves and sing in the app's grassy hills, starting with Kiki the frog jumping and saying Hi, I'm Kiki!"></video>
+          <button type="button" class="cs-sound-toggle" data-sound-toggle aria-pressed="false">Sound on</button>
+        </div>
       </section>
 
       <!-- ================= THE PROBLEM ================= -->
@@ -237,29 +251,49 @@
         <p class="hero__desc cs-para reveal" style="max-width: none; margin-top: clamp(1.5rem, 3vw, 2.25rem);"><strong>Feelings
           check-in.</strong> The guide asks teens to circle how they feel. In Let's talk, Pip asks the same question out
           loud, and the feelings become buttons a child can tap.</p>
-        <div class="cs-ratio-row reveal" style="margin-top: clamp(1rem, calc(0.818rem + 0.777vw), 1.75rem);">
-          <figure class="cs-ratio-row__figure" style="--ar: 0.7706;">
-            <img class="cs-ratio-row__page" src="../../assets/images/waypoint-calm-companion-feelings.webp" alt="The guide's welcome page, asking teens to circle how they feel in a grid of 16 emoji feelings, from Nervous and Confused to Hopeful and Grateful" width="813" height="1055" loading="lazy" decoding="async" />
-            <figcaption class="cs-caption cs-caption--italic">From the guide.</figcaption>
-          </figure>
-          <figure class="cs-ratio-row__figure" style="--ar: 1.4227;">
-            <img src="../../assets/images/waypoint-lets-talk.webp" alt="Let's talk in Waypoint Kids: Pip asks Hey Mia! How are you feeling right now? with tap answers Scared, Bored, It hurts, I miss home and What's happening?, a Tap to talk mic, and a Type to Pip field" width="1501" height="1055" loading="lazy" decoding="async" />
-            <figcaption class="cs-caption cs-caption--italic">In Waypoint Kids.</figcaption>
-          </figure>
+        <!-- Low-fi / Hi-fi: the same [data-cs-toggle] pills as the other
+             case studies (main.js). They sit inside the screen's figure, so
+             that figure is their scope and they line up with the iPad's
+             right edge; --bottom keeps the two images level despite the
+             pills above one of them. Low-fi is the one marked is-active,
+             so it is what loads first. -->
+        <div class="reveal" style="margin-top: clamp(1rem, calc(0.818rem + 0.777vw), 1.75rem);">
+          <div class="cs-ratio-row cs-ratio-row--bottom">
+            <figure class="cs-ratio-row__figure" style="--ar: 0.7706;">
+              <img class="cs-ratio-row__page" src="../../assets/images/waypoint-calm-companion-feelings.webp" alt="The guide's welcome page, asking teens to circle how they feel in a grid of 16 emoji feelings, from Nervous and Confused to Hopeful and Grateful" width="813" height="1055" loading="lazy" decoding="async" />
+              <figcaption class="cs-caption cs-caption--italic">From the guide.</figcaption>
+            </figure>
+            <figure class="cs-ratio-row__figure" style="--ar: 1.4066;">
+              <div class="cs-validation-toggle" data-cs-toggle>
+                <button type="button" class="filter-pill is-active" data-cs-toggle-target="talk-lofi">Low-fi</button>
+                <button type="button" class="filter-pill" data-cs-toggle-target="talk-hifi">Hi-fi</button>
+              </div>
+              <img class="cs-toggle-media is-active" data-cs-toggle-panel="talk-lofi" src="../../assets/images/waypoint-lets-talk-lofi.webp" alt="Low-fi Let's talk in black and white: a smiley-face Pip with a Tap to talk mic, Pip asking Hey Mia! How are you feeling right now?, and outlined answer buttons Scared, Bored, It hurts, I miss home and What's happening?" width="1491" height="1060" loading="lazy" decoding="async" />
+              <img class="cs-toggle-media" data-cs-toggle-panel="talk-hifi" src="../../assets/images/waypoint-lets-talk.webp" alt="Hi-fi Let's talk: Pip asks Hey Mia! How are you feeling right now? with tap answers Scared, Bored, It hurts, I miss home and What's happening?, a Tap to talk mic, and a Type to Pip field" width="1501" height="1055" loading="lazy" decoding="async" />
+              <figcaption class="cs-caption cs-caption--italic">In Waypoint Kids.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <p class="hero__desc cs-para reveal" style="max-width: none; margin-top: clamp(2rem, 4vw, 3rem);"><strong>Breathing
           and self-talk.</strong> The guide's mind-body tips became Calm and Get ready. Box breathing became Breathe with
           Pip, with counts short enough for a young child, and positive self-talk became Brave words.</p>
-        <div class="cs-ratio-row reveal" style="margin-top: clamp(1rem, calc(0.818rem + 0.777vw), 1.75rem);">
-          <figure class="cs-ratio-row__figure" style="--ar: 0.7738;">
-            <img class="cs-ratio-row__page" src="../../assets/images/waypoint-calm-companion-tips.webp" alt="The guide's Mind-body tips page: box breathing, positive self-talk, mindfulness videos, a calm playlist and a gratitude pause" width="814" height="1052" loading="lazy" decoding="async" />
-            <figcaption class="cs-caption cs-caption--italic">From the guide.</figcaption>
-          </figure>
-          <figure class="cs-ratio-row__figure" style="--ar: 1.4144;">
-            <img src="../../assets/images/waypoint-breathe-with-pip.webp" alt="Breathe with Pip in Waypoint Kids: Pip stands with eyes closed and a hand on its tummy, over a bar reading Put a hand on your tummy, with five progress dots and a Start button" width="1536" height="1086" loading="lazy" decoding="async" />
-            <figcaption class="cs-caption cs-caption--italic">In Waypoint Kids.</figcaption>
-          </figure>
+        <div class="reveal" style="margin-top: clamp(1rem, calc(0.818rem + 0.777vw), 1.75rem);">
+          <div class="cs-ratio-row cs-ratio-row--bottom">
+            <figure class="cs-ratio-row__figure" style="--ar: 0.7738;">
+              <img class="cs-ratio-row__page" src="../../assets/images/waypoint-calm-companion-tips.webp" alt="The guide's Mind-body tips page: box breathing, positive self-talk, mindfulness videos, a calm playlist and a gratitude pause" width="814" height="1052" loading="lazy" decoding="async" />
+              <figcaption class="cs-caption cs-caption--italic">From the guide.</figcaption>
+            </figure>
+            <figure class="cs-ratio-row__figure" style="--ar: 1.4271;">
+              <div class="cs-validation-toggle" data-cs-toggle>
+                <button type="button" class="filter-pill is-active" data-cs-toggle-target="breathe-lofi">Low-fi</button>
+                <button type="button" class="filter-pill" data-cs-toggle-target="breathe-hifi">Hi-fi</button>
+              </div>
+              <img class="cs-toggle-media is-active" data-cs-toggle-panel="breathe-lofi" src="../../assets/images/waypoint-breathe-lofi.webp" alt="Low-fi belly breathing in black and white: a smiley-face figure with a big round tummy, Pip saying Let's breathe with our bellies!, the prompt Breathe out, your tummy goes flat again, five progress dots and a Stop button" width="1497" height="1049" loading="lazy" decoding="async" />
+              <img class="cs-toggle-media" data-cs-toggle-panel="breathe-hifi" src="../../assets/images/waypoint-breathe-with-pip.webp" alt="Hi-fi Breathe with Pip: Pip stands with eyes closed and a hand on its tummy, over a bar reading Put a hand on your tummy, with five progress dots and a Start button" width="1536" height="1086" loading="lazy" decoding="async" />
+              <figcaption class="cs-caption cs-caption--italic">In Waypoint Kids.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- User journey: the customer journey map at full width so its
@@ -267,11 +301,79 @@
              waypoint-journey-map.webp, update width/height to the new
              file's size, and bump ?v= so browsers drop the cached copy. -->
         <h3 class="cs-subheading reveal" style="margin-top: clamp(3rem, 6vw, 5rem);">User journey</h3>
-        <p class="hero__desc cs-para reveal" style="max-width: none;">A visit has six stages, from before the
-          family arrives to the tablet going back to the desk. At each one, the map shows what the child does, what
-          their grown-up sees, and what the hospital does behind the scenes to keep the journey moving.</p>
         <div class="cs-wide-media reveal" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
-          <img src="../../assets/images/waypoint-journey-map.webp?v=1" alt="Customer journey map across six stages: before the visit, check-in, meet the buddy, waiting, moving through the visit, and going home. Child: no interaction yet; receives iPad, buddy is asleep; greeted by name, chooses a buddy; follows journey path, chooses activities; gets a heads-up, follows updated path; reaches final step. Parent or guardian: may see hospital promotions; learns about app, receives QR code; sees caregiver note; uses preparation and emotional support, gets alerts; sees upcoming steps, without times; returns tablet. Behind the scenes: hospital promotes app; desk logs tablet and links visit; name comes from visit record; hospital updates visit status; path advances with hospital workflow; tablet checked in, sanitized and charged." width="2172" height="724" loading="lazy" decoding="async" />
+          <img src="../../assets/images/waypoint-journey-map.webp?v=2" alt="Customer journey map drawn as the app's path through a grassy landscape, across six stages: before the visit, check-in, meet the buddy, waiting, moving through the visit, and going home, marked by a door, a heart, Pip waving, Pip in an armchair, a stethoscope and a house. Child: arrives at the hospital with a guardian; receives the iPad, buddy is asleep; greeted by name, chooses a buddy; follows the journey path, chooses activities; gets a heads-up, follows the updated path; reaches the final step. Behind the scenes: no interaction yet; desk logs the tablet and links the visit; name comes from the existing visit record; hospital updates visit status, which also updates the app's journey path; path advances with the hospital workflow; tablet returned by the parent, sanitized and charged." width="2066" height="1238" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <!-- ================= AI TOOLS ================= -->
+      <section id="ai" data-toc="AI tools">
+        <h2 class="cs-heading reveal">AI tools</h2>
+        <div class="cs-divider reveal"></div>
+
+        <div class="cs-lede reveal">
+          <h3 class="cs-subheading">Leveraging AI tools</h3>
+          <p class="hero__desc cs-para">A team of six students has no illustrator, voice actor, animator or full
+            engineering team. AI covered those roles, and I directed and reviewed every output, rejecting anything
+            off-model. Gemini drew several hundred images from one shared style block and reference sheet, and
+            Claude Code built the iPad app from my design specs, so kids tested a real app rather than a
+            click-through.</p>
+        </div>
+
+        <!-- Three versions of Pip from one prompt; the last is the one I
+             chose. Pills above the image switch the version; the prompt in
+             the body column stays put. Reverse puts the image in the first
+             track. The frame fixes one ratio so switching tabs doesn't jump
+             the page. -->
+        <div class="cs-split cs-split--reverse cs-ai-prompts reveal" data-cs-toggle-scope>
+          <div class="cs-split__body">
+            <div class="cs-ai-prompt">
+              <p class="hero__desc cs-para"><strong>Prompt</strong></p>
+              <p class="hero__desc cs-para">Create a small yellow duck with an oversized, rounded head, a pear-shaped
+                body, two small feather tufts on top of its head, short tapered wings, and small orange webbed feet.
+                Give it two simple black oval eyes with small white highlights and a soft, rounded orange beak with a
+                subtle, friendly smile.</p>
+            </div>
+          </div>
+          <div class="cs-split__media">
+            <div class="cs-validation-toggle" data-cs-toggle>
+              <button type="button" class="filter-pill is-active" data-cs-toggle-target="pip-v1">Version 1</button>
+              <button type="button" class="filter-pill" data-cs-toggle-target="pip-v2">Version 2</button>
+              <button type="button" class="filter-pill" data-cs-toggle-target="pip-final">Final</button>
+            </div>
+            <div class="cs-ai-frame">
+              <img class="cs-toggle-media is-active" data-cs-toggle-panel="pip-v1" src="../../assets/images/waypoint-pip-v1.webp" alt="A rejected first version of Pip from the front and back: a round head, a short beak and wings held out from its body" width="1478" height="1064" loading="lazy" decoding="async" />
+              <img class="cs-toggle-media" data-cs-toggle-panel="pip-v2" src="../../assets/images/waypoint-pip-v2.webp" alt="A rejected second version of Pip from the front and back: a tall egg-shaped head and a long, flat beak" width="1478" height="1064" loading="lazy" decoding="async" />
+              <img class="cs-toggle-media" data-cs-toggle-panel="pip-final" src="../../assets/images/waypoint-pip-final.webp" alt="The final Pip, front and back: a round head with two tufts, a wide orange beak and wings at its sides, walking away in the back view" width="1000" height="720" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bringing buddies to life: the same three-up .cs-guidelines-grid
+             as the eShop and Socratica case studies. -->
+        <h3 class="cs-subheading reveal" style="margin-top: clamp(3rem, 6vw, 5rem);">Bringing buddies to life</h3>
+        <div class="cs-guidelines-grid reveal" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
+          <div class="cs-guideline-item">
+            <div class="cs-square">
+              <img src="../../assets/images/waypoint-pip-pieces.webp" alt="Pip split into separate pieces on a cream background: the head, the two head tufts, the eyes, the beak, both wings, the body and both feet" width="870" height="870" loading="lazy" decoding="async" />
+            </div>
+            <p class="cs-caption"><strong>Splitting it up</strong>Gemini drew Pip as separate pieces, the head, tufts, eyes, beak, wings,
+              body and feet, so each one could move on its own once Claude cut it out of the background.</p>
+          </div>
+          <div class="cs-guideline-item">
+            <div class="cs-square">
+              <img src="../../assets/images/waypoint-pip-animation.webp" alt="Six numbered frames of Pip reassembled from its pieces: standing with eyes open, then smiling with eyes closed and wings raised, ending in a hop" width="870" height="870" loading="lazy" decoding="async" />
+            </div>
+            <p class="cs-caption"><strong>Animation with Claude</strong>Claude Code put the parts back together and
+              animated them in code, so the buddies breathe, dance and walk instead of sitting still.</p>
+          </div>
+          <div class="cs-guideline-item">
+            <div class="cs-square">
+              <img src="../../assets/images/waypoint-elevenlabs.webp" alt="ElevenLabs Sound Effects with four half-second takes generated from the prompt: soft, warm wooden xylophone tap, single note, gentle and bright, rounded attack, very short, no reverb, friendly children's toy sound" width="870" height="870" loading="lazy" decoding="async" />
+            </div>
+            <p class="cs-caption"><strong>Sounds with ElevenLabs</strong>A friendly voice for each buddy that says
+              the child's name, plus sound effects and calm nature backgrounds instead of a robotic read-aloud.</p>
+          </div>
         </div>
       </section>
 
@@ -328,199 +430,87 @@
 
         <div class="cs-split reveal">
           <div class="cs-split__body">
-            <h3 class="cs-subheading">A path, not a clock</h3>
-            <p class="hero__desc cs-para">Kids didn't know what came next, and a child aged 1 to 8 can't follow
-              "step 5 of 8". They can watch their buddy walk along a path. We show the order of the visit but no
-              times: staff told us they double their wait estimates for families, and a missed estimate only adds
-              disappointment.</p>
-            <div class="cs-callout">When the next step is close, an "Almost your turn!" card asks the child to
-              finish their game, with no countdown.</div>
+            <h3 class="cs-subheading">Child-friendly navigation</h3>
+            <p class="hero__desc cs-para">In the MVP, too many buttons competed for a child's attention, and
+              picking a sound sent them to a separate screen. Young children can only hold a few things in mind at
+              once, and every extra screen is another chance to get lost or forget what they were doing. We cut the
+              buttons down to the few a child needs, and sounds now change on the same screen, so kids hear them
+              right away without leaving their game.</p>
           </div>
+          <!-- Before / After: the same [data-cs-toggle] pills as the Low-fi /
+               Hi-fi screens above, scoped to this figure. Before is the one
+               marked is-active, so it is what shows first. -->
           <div class="cs-split__media">
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-almost.jpg" alt="The journey path with an Almost your turn card: Finish your game, the doctor is nearly ready" width="872" height="615" loading="lazy" decoding="async" />
-            </div>
+            <figure class="cs-ratio-row__figure" style="margin: 0;">
+              <div class="cs-validation-toggle" data-cs-toggle>
+                <button type="button" class="filter-pill is-active" data-cs-toggle-target="sound-before">Before</button>
+                <button type="button" class="filter-pill" data-cs-toggle-target="sound-after">After</button>
+              </div>
+              <div class="cs-wide-media">
+                <img class="cs-toggle-media is-active" data-cs-toggle-panel="sound-before" src="../../assets/images/waypoint-sound-before.webp" alt="Before: a separate sound screen with a night sky of clouds and stars, a Back button, and a bar of Birdsong, Ocean, Rain and Off with a volume slider" width="1728" height="1195" loading="lazy" decoding="async" />
+                <img class="cs-toggle-media" data-cs-toggle-panel="sound-after" src="../../assets/images/waypoint-sound-after.webp" alt="After: a Pick a sound overlay with Off, Birds, Ocean and Rain, opened over the home screen, with the journey path and the Let's talk, Get ready, Play and Calm buttons still in view" width="1758" height="1195" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="cs-caption cs-caption--italic">Picking a sound used to open a whole new screen,
+                and kids got lost in it. Now it opens as an overlay on the home screen, so they never leave it.</figcaption>
+            </figure>
           </div>
         </div>
 
-        <div class="cs-split cs-split--reverse reveal">
-          <div class="cs-split__body">
-            <h3 class="cs-subheading">Show, don't tell</h3>
-            <p class="hero__desc cs-para">Our 4-year-old couldn't read the speech-bubble instructions and needed a
-              parent, and even the adult tester tapped everywhere to work out what to do. Every activity now has one
-              instruction bar: a pointing hand on the thing to tap, a label of two to five words, and a speaker button
-              that reads it aloud.</p>
-          </div>
-          <div class="cs-split__media">
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-cards.jpg" alt="The Find the pairs card game with a pointing hand tutorial and a Listen button" width="1400" height="973" loading="lazy" decoding="async" />
-            </div>
-          </div>
+        <!-- the onboarding before and after, full width with the clips as
+             a Before/After pair below, same as the home screen comparison.
+             Lazy videos like the overview pair: data-src + preload="none",
+             encoded with no audio track. -->
+        <div class="reveal" style="margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-direction: column;
+          gap: clamp(1.5rem, calc(1.3634rem + 0.5825vw), 2rem);">
+          <h3 class="cs-subheading">Show, don't tell</h3>
+          <p class="hero__desc cs-para" style="max-width: none;">In the MVP, one page of text explained the whole
+            visit, and our 4-year-old couldn't read it. Now the buddy walks the child through the screen one part at
+            a time, with a pointing hand on what to tap, a label of a few words, and a Listen button that reads it
+            aloud. Every activity opens with the same instruction bar, so a child who can't read yet never has to
+            work out what to do alone.</p>
         </div>
-
-        <div class="cs-split reveal">
-          <div class="cs-split__body">
-            <h3 class="cs-subheading">One colour per room</h3>
-            <p class="hero__desc cs-para">Calm and Get ready kept getting mixed up. Now each room owns one colour,
-              used everywhere it appears: yellow for Let's talk, green for Get ready, orange for Play, and blue for
-              Calm, because cool colours read as calming. For a child who can't read yet, the colour is a second cue
-              next to the icon.</p>
-          </div>
-          <div class="cs-split__media">
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-calm.jpg" alt="The Calm room as a pond, with Pip on a lily pad in the middle and four activities on the others: Candles, 5 senses, Cloud ride and Belly breathing" width="1600" height="1108" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-split cs-split--reverse reveal">
-          <div class="cs-split__body">
-            <h3 class="cs-subheading">Every activity ends</h3>
-            <p class="hero__desc cs-para">The candles, hand squeeze and pairs games restarted forever, and kids
-              looped. Every activity now finishes on the same bar: Play again, Something else, or My path. There are
-              no timers, scores or losing, so a game can stop the moment a child is called in.</p>
-          </div>
-          <div class="cs-split__media">
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-finish.jpg" alt="The finish bar at the end of an activity, with Play again, Something else and My path buttons" width="1400" height="973" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-
-        <!-- the home screen before the last round of changes and after:
-             room colours, the Let's talk label, and the journey stops -->
-        <div class="cs-highlights-grid reveal" style="margin-top: clamp(3rem, 6vw, 5rem);">
+        <div class="cs-highlights-grid reveal" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
           <div>
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-home-before.jpg" alt="Before: the earlier home screen, with Pip in an armchair at Waiting for the doctor, and room buttons Talk to Pip in yellow, Get ready in blue, Play in orange and Calm in mint" width="1600" height="1108" loading="lazy" decoding="async" />
+            <div class="cs-video">
+              <video data-src="../../assets/videos/waypoint-onboarding-before.mp4" poster="../../assets/videos/waypoint-onboarding-before-poster.jpg" muted loop preload="none" playsinline
+                aria-label="Before: one Your hospital path page with three text cards, This is you, Ding! The doctor is ready, and We hop to the next spot, above a Got it! button"></video>
             </div>
             <p class="cs-caption cs-caption--italic">Before.</p>
           </div>
           <div>
-            <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-almost.jpg" alt="After: the final home screen, with Let's talk in yellow, Get ready in green, Play in orange and Calm in blue" width="872" height="615" loading="lazy" decoding="async" />
+            <div class="cs-video">
+              <video data-src="../../assets/videos/waypoint-onboarding-after.mp4" poster="../../assets/videos/waypoint-onboarding-after-poster.jpg" muted loop preload="none" playsinline
+                aria-label="After: a step-by-step tour that dims the screen and lights up one part at a time, You are here, then the Get ready, Play and Calm rooms, then Let's talk, each with a pointing hand and a Listen button"></video>
             </div>
             <p class="cs-caption cs-caption--italic">After.</p>
           </div>
         </div>
-      </section>
 
-      <!-- ================= AI TOOLS ================= -->
-      <section id="ai" data-toc="AI tools">
-        <h2 class="cs-heading reveal">AI tools</h2>
-        <div class="cs-divider reveal"></div>
-
-        <div class="cs-lede reveal">
-          <h3 class="cs-subheading">AI filled the roles a student team doesn't have</h3>
-          <p class="hero__desc cs-para">A team of six students has no illustrator, voice actor, animator or full
-            engineering team. AI covered those roles, and I directed and reviewed every output, rejecting anything
-            off-model.</p>
+        <!-- cut content: full width like Show, don't tell, with the two
+             cut screens as a captioned pair below -->
+        <div class="reveal" style="margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-direction: column;
+          gap: clamp(1.5rem, calc(1.3634rem + 0.5825vw), 2rem);">
+          <h3 class="cs-subheading">What we cut</h3>
+          <p class="hero__desc cs-para" style="max-width: none;">Two features we built didn't make the hi-fi,
+            because testing showed they worked against what the app is for.</p>
         </div>
-
-        <div class="cs-takeaways-grid reveal">
-          <div class="cs-takeaway-card">
-            <span class="cs-takeaway-card__emoji" aria-hidden="true">🎨</span>
-            <div class="cs-takeaway-card__text">
-              <h3>Art, with Gemini</h3>
-              <p>Four buddies, the hospital helpers, every room and prop. Several hundred images from one shared
-                style block and reference sheet.</p>
-            </div>
-          </div>
-          <div class="cs-takeaway-card">
-            <span class="cs-takeaway-card__emoji" aria-hidden="true">🔊</span>
-            <div class="cs-takeaway-card__text">
-              <h3>Voice and sound, with ElevenLabs</h3>
-              <p>A friendly voice for each buddy that says the child's name, plus sound effects and calm nature
-                backgrounds instead of a robotic read-aloud.</p>
-            </div>
-          </div>
-          <div class="cs-takeaway-card">
-            <span class="cs-takeaway-card__emoji" aria-hidden="true">🐥</span>
-            <div class="cs-takeaway-card__text">
-              <h3>Motion, with Gemini and code</h3>
-              <p>Characters generated as separate parts, cut out, then put back together and animated in code, so
-                the buddies breathe, dance and walk.</p>
-            </div>
-          </div>
-          <div class="cs-takeaway-card">
-            <span class="cs-takeaway-card__emoji" aria-hidden="true">🛠️</span>
-            <div class="cs-takeaway-card__text">
-              <h3>Build, with Claude Code</h3>
-              <p>The iPad app built from my design specs, so kids tested a real app rather than a click-through, and
-                the staff app that moves the journey.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-wide-media cs-wide-media--spaced reveal">
-          <img src="../../assets/images/waypoint-pipeline.jpg" alt="Pip's parts as Gemini generated them, the same parts after Claude cut them out, and Pip assembled and animated in the app on the Hi Mia welcome screen" width="1308" height="382" loading="lazy" decoding="async" />
-        </div>
-        <p class="cs-caption cs-caption--italic reveal">Pip, from generated parts to the animated buddy on the
-          welcome screen.</p>
-
-        <!-- Let's talk: the hi-fi replaced the MVP's scripted replies with
-             an AI chatbot, so the safeguards are part of the story -->
-        <div class="cs-split cs-split--reverse reveal" style="margin-top: clamp(3rem, 6vw, 5rem);">
-          <div class="cs-split__body">
-            <h3 class="cs-subheading">Let's talk</h3>
-            <p class="hero__desc cs-para">In the MVP, the buddy's chat was a fixed script, and our third tester
-              stopped talking when it asked her the same question twice. In the hi-fi, Let's talk runs on an AI
-              chatbot. The child can tap an answer, tap the mic to talk, or type, and each answer can lead into a
-              game or a breathing exercise.</p>
-            <div class="cs-callout">If a child says it hurts or they're still scared, the buddy tells them it will
-              let their grown-up know. Before a pilot, Child Life specialists approve the app's wording, a family
-              advisory council reviews the buddy's, and an independent reviewer checks our AI-assisted code.</div>
-          </div>
-          <div class="cs-split__media">
+        <div class="cs-highlights-grid reveal" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);">
+          <div>
             <div class="cs-wide-media">
-              <img src="../../assets/images/waypoint-hello.jpg" alt="The coded welcome screen, Hi Mia!, with the four buddies Pip, Bo, Kiki and Dot on a hill and a Let's go button" width="1600" height="1108" loading="lazy" decoding="async" />
+              <img src="../../assets/images/waypoint-cut-needle.jpg" alt="The cut Needle tool in the You be the doctor game: the buddy winces as a needle goes in, with the words A little pinch. All done!" width="1728" height="972" loading="lazy" decoding="async" />
             </div>
+            <p class="cs-caption cs-caption--italic">The needle. Student testers worried that practising a shot
+              would raise a child's anxiety instead of easing it, and the kids we showed it to confirmed it.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ================= BACKEND ================= -->
-      <section id="backend" data-toc="Staff backend">
-        <h2 class="cs-heading reveal">Staff backend</h2>
-        <div class="cs-divider reveal"></div>
-
-        <!-- the staff app is a tall phone capture (740x1600), so it is
-             capped rather than filling the column at three screens tall -->
-        <div class="cs-split reveal">
-          <div class="cs-split__body">
-            <h3 class="cs-subheading">Staff move the journey, not the child</h3>
-            <p class="hero__desc cs-para">The path only moves when the hospital moves the child, never because they
-              finished a game. In a hospital that would come from Epic: the front desk already updates patient
-              status there, and an HL7 feed would carry it to the iPad with zero extra taps. We don't have that
-              connection yet, so I built Waypoint Staff with Claude Code to stand in for it. It has one card per
-              iPad: type the child's name to link it, and tap Next step to walk the buddy on.</p>
-            <div class="cs-callout">Testing: tap Next step → shared visit state → the iPad journey moves.<br />
-              In a hospital: status in Epic → HL7 feed → the same journey, with no extra taps.</div>
-          </div>
-          <div class="cs-split__media">
-            <div class="cs-wide-media" style="max-width: 18rem; margin-inline: auto;">
-              <img src="../../assets/images/waypoint-staff.jpg" alt="The Waypoint Staff phone app, with a card for each iPad showing the child's name and a Next step button" width="740" height="1600" loading="lazy" decoding="async" />
+          <div>
+            <div class="cs-wide-media">
+              <img src="../../assets/images/waypoint-cut-tell-grown-up.jpg" alt="The cut Tell your grown-up board: picture buttons like I feel scared, It hurts, Bathroom and Hungry, with a Mom got it! message confirming Mia says: I'm hungry" width="1728" height="972" loading="lazy" decoding="async" />
             </div>
+            <p class="cs-caption cs-caption--italic">Tell my grown-up. A picture board sent what the child tapped
+              to their parent's phone, but the parent sits right beside them in the waiting room, so it solved a
+              problem families didn't have.</p>
           </div>
         </div>
-      </section>
-
-      <!-- ================= MARKETING ================= -->
-      <!-- TODO: the commercial. Drop the .cs-media-placeholder class and
-           put the video in, lazy like the other case studies:
-           <video data-src="../../assets/videos/waypoint-ad.mp4" poster="../../assets/videos/waypoint-ad-poster.jpg" muted loop preload="none" playsinline aria-label="..."></video>
-           (or controls instead of muted loop, if the song should play) -->
-      <section id="marketing" data-toc="Marketing">
-        <h2 class="cs-heading reveal">Marketing and motion</h2>
-        <div class="cs-divider reveal"></div>
-
-        <div class="cs-lede reveal">
-          <h3 class="cs-subheading">A song kids and parents both get</h3>
-          <p class="hero__desc cs-para">In the commercial, the buddies sing what each room does. Kids want the iPad,
-            and parents learn the product in 30 seconds. It's made from real app screens.</p>
-        </div>
-
-        <div class="cs-video cs-media-placeholder reveal" style="margin-top: clamp(1.5rem, 3vw, 2.25rem);"></div>
       </section>
 
       <!-- ================= OUTCOME ================= -->

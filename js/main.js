@@ -1039,6 +1039,26 @@
     }
   }
 
+  /* ---------- sound toggle for a video with audio ----------
+     The clip autoplays muted (browsers block unmuted autoplay); the
+     button beside it flips muted. Clicking is a user gesture, so play()
+     is allowed with sound if the clip happened to be paused. */
+  document.querySelectorAll("[data-sound-toggle]").forEach((btn) => {
+    const video = btn.parentElement.querySelector("video");
+    if (!video) return;
+
+    btn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.load();
+      }
+      if (!video.muted) video.play().catch(() => {});
+      btn.textContent = video.muted ? "Sound on" : "Sound off";
+      btn.setAttribute("aria-pressed", String(!video.muted));
+    });
+  });
+
   /* ---------- project filtering ---------- */
   const filterPills = document.querySelectorAll(".filter-pill");
   const projectCards = document.querySelectorAll(".project-card");
